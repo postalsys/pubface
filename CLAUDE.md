@@ -74,7 +74,7 @@ npm run build          # Produce dist/ (also runs on install and before publish 
 npm test               # Build, then run the test suite
 npm run test:cjs       # CommonJS smoke test with require(esm) disabled (see Platform constraints)
 npm run test:pkg       # Build a pkg binary for this host and run it
-npm run test:coverage  # The suite under c8, enforces 100% coverage of src/ (.c8rc.json)
+npm run test:coverage  # The suite under c8, enforces 100% coverage of src/index.ts (.c8rc.json)
 npm run test:mutation  # Mutation testing of src/ (slow, not in CI)
 npm run lint           # Type-check, then ESLint
 npm run lint:fix       # Lint and apply autofixes
@@ -151,8 +151,8 @@ EmailEngine's, which bundles pubface as a dependency. See Platform constraints.
 
 pubface reaches runtime inside two `@yao-pkg/pkg` binaries: its own CLI builds
 and EmailEngine's. pkg snapshots a CommonJS module graph and cannot load ES
-modules, and EmailEngine's DigitalOcean one-click images update EmailEngine but
-never the Node.js under it. Two rules follow:
+modules. EmailEngine itself needs Node.js 22.19 or newer, this package keeps a
+lower floor of its own. The rules:
 
 - **Node.js 20 is the minimum.** Code, tests and tooling must work on Node 20, 22
   and 24 (`engines.node` is `>=20.0.0`). The binaries embed Node 24, but the npm
@@ -228,7 +228,7 @@ never the Node.js under it. Two rules follow:
 3. Consider `/simplify` to review changed code and `/security-review` to check
    for security issues before committing.
 4. After pushing, check the GitHub Actions runs for the push (for example
-   `gh run list --branch <branch>`) and report their status, including CodeQL. If
+   `gh run list --branch <branch>`) and report their status. If
    a run fails for a strange or unrelated reason (for example a checkout step
    reporting "account suspended", HTTP 403, or other auth/infrastructure errors
    that have nothing to do with the change), check <https://www.githubstatus.com/>
