@@ -1,6 +1,6 @@
 {
     "name": "pubface",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "description": "Resolve public network interfaces for current machine",
     "type": "module",
     "main": "./dist/cjs/index.js",

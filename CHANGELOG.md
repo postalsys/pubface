@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/postalsys/pubface/compare/v1.2.0...v1.2.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* stop shipping a binary for Intel Macs ([d52605c](https://github.com/postalsys/pubface/commit/d52605cf38c39d811128a7f4a2ad3e0a65a7f04f))
+
 ## [1.2.0](https://github.com/postalsys/pubface/compare/v1.1.18...v1.2.0) (2026-10-19)
 
 
