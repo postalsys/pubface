@@ -142,7 +142,10 @@ We package pubface into standalone executables with
 [`@yao-pkg/pkg`](https://github.com/yao-pkg/pkg) (the maintained fork of the now
 unmaintained `vercel/pkg`). The build configuration and target list live under
 the `pkg` key in `package.json`; binaries target Node 24 for Linux x64, macOS
-x64, macOS arm64, and Windows x64 and are written to `ee-dist/`.
+arm64, and Windows x64 and are written to `ee-dist/`. `.github/workflows/binaries.yml`
+builds, signs and tests them for a release and uploads them to its draft. Apart from
+`check-binary.sh`, the scripts in `.github/release/` are the same files in EmailEngine,
+mailauth and pubface, so change them together.
 
 **`@yao-pkg/pkg` only supports CommonJS**, both for these binaries and for
 EmailEngine's, which bundles pubface as a dependency. See Platform constraints.
