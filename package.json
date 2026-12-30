@@ -38,9 +38,9 @@
         "format": "prettier --write \"**/*.{js,cjs,ts,json,md,yml,yaml}\"",
         "format:check": "prettier --check \"**/*.{js,cjs,ts,json,md,yml,yaml}\"",
         "prepare": "npm run build",
-        "build-source": "rm -rf node_modules package-lock.json && npm install && npm run licenses && rm -rf node_modules package-lock.json && npm install --omit=dev --ignore-scripts && rm -rf package-lock.json",
-        "build-dist": "npx pkg --compress Brotli package.json && rm -rf package-lock.json && npm install",
-        "build-dist-fast": "npx pkg --debug package.json && rm -rf package-lock.json && npm install",
+        "build-source": "rm -rf node_modules && npm ci && npm run licenses && rm -rf node_modules && npm ci --omit=dev --ignore-scripts",
+        "build-dist": "npx pkg --compress Brotli package.json && npm ci --ignore-scripts",
+        "build-dist-fast": "npx pkg --debug package.json && npm ci --ignore-scripts",
         "licenses": "license-report --only=prod --output=table --config license-report-config.json > licenses.txt",
         "update": "rm -rf node_modules package-lock.json && ncu -u && npm install"
     },
