@@ -145,7 +145,12 @@ the `pkg` key in `package.json`; binaries target Node 24 for Linux x64, macOS
 arm64, and Windows x64 and are written to `ee-dist/`. `.github/workflows/binaries.yml`
 builds, signs and tests them for a release and uploads them to its draft. Apart from
 `check-binary.sh`, the scripts in `.github/release/` are the same files in EmailEngine,
-mailauth and pubface, so change them together.
+mailauth, pubface, eml-lint and pending-dns, so change them together. The bundler and its
+dependencies are locked in `.github/release/pkg/`, which `npm run update` does not move:
+raise the version there together with `@yao-pkg/pkg` in `package.json`, run
+`npm install --package-lock-only` in that directory and review the lockfile diff. The jobs
+of `binaries.yml` check the files they take from each other against the digests the
+producing job set as its output (`digests.sh`).
 
 **`@yao-pkg/pkg` only supports CommonJS**, both for these binaries and for
 EmailEngine's, which bundles pubface as a dependency. See Platform constraints.
@@ -198,8 +203,8 @@ lower floor of its own. The rules:
   `master`.
 - On a release, the `release` workflow publishes to npm with provenance
   (`npm publish --provenance --access public`).
-- Prebuilt CLI binaries are built locally with `npm run build-dist` and attached
-  to the GitHub release.
+- The prebuilt CLI binaries are built, signed and attached to the GitHub release by
+  `.github/workflows/binaries.yml`.
 - The `prepare` script builds `dist/` on install and before publish, so build
   output is never committed.
 
